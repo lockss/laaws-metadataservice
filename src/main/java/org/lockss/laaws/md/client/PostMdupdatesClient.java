@@ -27,6 +27,8 @@
  */
 package org.lockss.laaws.md.client;
 
+import org.lockss.util.rest.RestUtil;
+
 import org.lockss.metadata.extractor.job.Job;
 import org.lockss.util.rest.md.MetadataUpdateSpec;
 import org.springframework.http.HttpEntity;
@@ -68,7 +70,7 @@ public class PostMdupdatesClient extends BaseClient {
 	.build().encode().toUri();
     System.out.println("uri = " + uri);
 
-    ResponseEntity<Job> response = getRestTemplate().exchange(uri,
+    ResponseEntity<Job> response = RestUtil.exchange(getRestClient(), uri,
 	HttpMethod.POST, new HttpEntity<MetadataUpdateSpec>(params,
 	    getHttpHeaders()), Job.class);
 

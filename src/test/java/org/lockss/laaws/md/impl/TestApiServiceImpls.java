@@ -64,7 +64,7 @@ import org.lockss.util.rest.repo.model.PageInfo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.test.web.server.LocalServerPort;
-import org.springframework.web.client.RestTemplate;
+import org.springframework.web.client.RestClient;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.ApplicationContext;
 import org.springframework.http.*;
@@ -580,7 +580,7 @@ public class TestApiServiceImpls extends SpringLockssTestCase4 {
     log.trace("uri = {}", () -> uri);
 
     // Initialize the request to the REST service.
-    RestTemplate restTemplate = RestUtil.buildRestTemplate(0, 0);
+    RestClient restClient = RestUtil.getRestClient();
 
     HttpEntity<String> requestEntity = null;
 
@@ -613,7 +613,7 @@ public class TestApiServiceImpls extends SpringLockssTestCase4 {
 
     // Make the request and get the response. 
     ResponseEntity<String> response =
-	restTemplate.exchange(uri, HttpMethod.GET,
+	RestUtil.exchangeForResponse(restClient, uri, HttpMethod.GET,
 	    requestEntity, String.class);
 
     // Get the response status.
@@ -778,7 +778,7 @@ public class TestApiServiceImpls extends SpringLockssTestCase4 {
     log.trace("uri = {}", () -> uri);
 
     // Initialize the request to the REST service.
-    RestTemplate restTemplate = RestUtil.buildRestTemplate(0, 0);
+    RestClient restClient = RestUtil.getRestClient();
 
     HttpEntity<String> requestEntity = null;
 
@@ -810,8 +810,8 @@ public class TestApiServiceImpls extends SpringLockssTestCase4 {
     }
 
     // Make the request and get the response. 
-    ResponseEntity<UrlInfo> response = restTemplate
-	.exchange(uri, HttpMethod.GET, requestEntity, UrlInfo.class);
+    ResponseEntity<UrlInfo> response = RestUtil
+	.exchangeForResponse(restClient, uri, HttpMethod.GET, requestEntity, UrlInfo.class);
 
     // Get the response status.
     HttpStatusCode statusCode = response.getStatusCode();
@@ -991,7 +991,7 @@ public class TestApiServiceImpls extends SpringLockssTestCase4 {
     log.trace("uri = {}", () -> uri);
 
     // Initialize the request to the REST service.
-    RestTemplate restTemplate = RestUtil.buildRestTemplate(0, 0);
+    RestClient restClient = RestUtil.getRestClient();
 
     HttpEntity<String> requestEntity = null;
 
@@ -1023,8 +1023,8 @@ public class TestApiServiceImpls extends SpringLockssTestCase4 {
     }
 
     // Make the request and get the response.
-    ResponseEntity<UrlInfo> response = restTemplate
-	.exchange(uri, HttpMethod.GET, requestEntity, UrlInfo.class);
+    ResponseEntity<UrlInfo> response = RestUtil
+	.exchangeForResponse(restClient, uri, HttpMethod.GET, requestEntity, UrlInfo.class);
 
     // Get the response status.
     HttpStatusCode statusCode = response.getStatusCode();

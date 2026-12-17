@@ -27,6 +27,8 @@
  */
 package org.lockss.laaws.md.client;
 
+import org.lockss.util.rest.RestUtil;
+
 import java.net.URI;
 import org.lockss.laaws.md.model.UrlInfo;
 import org.springframework.http.HttpEntity;
@@ -62,7 +64,7 @@ public class GetUrlsDoiClient extends BaseClient {
 	.build().encode().toUri();
     System.out.println("uri = " + uri);
 
-    ResponseEntity<UrlInfo> response = getRestTemplate().exchange(uri,
+    ResponseEntity<UrlInfo> response = RestUtil.exchange(getRestClient(), uri,
 	HttpMethod.GET, new HttpEntity<String>(null, getHttpHeaders()),
 	UrlInfo.class);
 

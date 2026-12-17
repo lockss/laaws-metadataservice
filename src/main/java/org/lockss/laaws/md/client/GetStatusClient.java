@@ -27,6 +27,8 @@
  */
 package org.lockss.laaws.md.client;
 
+import org.lockss.util.rest.RestUtil;
+
 import java.net.URI;
 import org.lockss.util.rest.status.ApiStatus;
 import org.springframework.http.HttpEntity;
@@ -59,7 +61,7 @@ public class GetStatusClient extends BaseClient {
     URI uri = builder.build().encode().toUri();
     System.out.println("uri = " + uri);
 
-    ResponseEntity<ApiStatus> response = getRestTemplate().exchange(uri,
+    ResponseEntity<ApiStatus> response = RestUtil.exchange(getRestClient(), uri,
 	HttpMethod.GET, new HttpEntity<String>(null, getHttpHeaders()),
 	ApiStatus.class);
 

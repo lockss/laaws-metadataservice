@@ -44,7 +44,6 @@ import org.lockss.log.L4JLogger;
 import org.lockss.app.*;
 import org.lockss.spring.test.SpringLockssTestCase4;
 import org.lockss.util.rest.RestUtil;
-import org.springframework.web.client.RestTemplate;
 import org.skyscreamer.jsonassert.JSONAssert;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
@@ -177,8 +176,9 @@ public class TestStatusApiServiceImpl extends SpringLockssTestCase4 {
   private void getStatusTest() throws JsonProcessingException {
     log.debug2("Invoked");
 
-    ResponseEntity<String> successResponse = RestUtil.buildRestTemplate(0, 0).exchange(
-	getTestUrlTemplate("/status"), HttpMethod.GET, null, String.class);
+    ResponseEntity<String> successResponse = RestUtil.exchangeForResponse(
+	RestUtil.getRestClient(), getTestUrlTemplate("/status"), HttpMethod.GET,
+	null, String.class);
 
     HttpStatusCode statusCode = successResponse.getStatusCode();
     HttpStatus status = HttpStatus.valueOf(statusCode.value());

@@ -30,7 +30,7 @@ package org.lockss.laaws.md.client;
 import java.nio.charset.Charset;
 import java.util.Base64;
 import org.springframework.http.MediaType;
-import org.springframework.web.client.RestTemplate;
+import org.springframework.web.client.RestClient;
 import org.lockss.util.rest.RestUtil;
 import org.springframework.http.HttpHeaders;
 
@@ -45,16 +45,16 @@ public class BaseClient {
   protected static final String baseUri = "http://localhost:" + REST_PORT;
 
   /**
-   * Provides a RestTemplate that does not throw exceptions when the received
-   * status code is not 2xx.
+   * Provides the RestClient used by the sample clients. Calls made with
+   * RestUtil.exchange() throw an exception when the received status code is
+   * 4xx or 5xx.
    * 
-   * @return a RestTemplate that does not throw exceptions when the received
-   *         status code is not 2xx.
+   * @return a RestClient.
    */
-  protected static RestTemplate getRestTemplate() {
-    RestTemplate template = RestUtil.getRestTemplate();
+  protected static RestClient getRestClient() {
+    RestClient client = RestUtil.getRestClient();
 
-    return template;
+    return client;
   }
 
   /**

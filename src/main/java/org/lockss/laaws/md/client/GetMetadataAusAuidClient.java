@@ -27,6 +27,8 @@
  */
 package org.lockss.laaws.md.client;
 
+import org.lockss.util.rest.RestUtil;
+
 import java.net.URI;
 import java.util.Collections;
 import org.lockss.laaws.md.model.AuMetadataPageInfo;
@@ -78,8 +80,8 @@ public class GetMetadataAusAuidClient extends BaseClient {
     URI uri = builder.build().encode().toUri();
     System.out.println("uri = " + uri);
 
-    ResponseEntity<AuMetadataPageInfo> response = getRestTemplate()
-	.exchange(uri, HttpMethod.GET, new HttpEntity<String>(null,
+    ResponseEntity<AuMetadataPageInfo> response = RestUtil.exchange(getRestClient(),
+	uri, HttpMethod.GET, new HttpEntity<String>(null,
 	    getHttpHeaders()), AuMetadataPageInfo.class);
 
     int status = response.getStatusCode().value();

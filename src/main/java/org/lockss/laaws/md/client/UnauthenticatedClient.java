@@ -27,6 +27,8 @@
  */
 package org.lockss.laaws.md.client;
 
+import org.lockss.util.rest.RestUtil;
+
 import java.net.URI;
 import java.util.Collections;
 import org.lockss.laaws.md.model.AuMetadataPageInfo;
@@ -74,7 +76,7 @@ public class UnauthenticatedClient {
     headers.setContentType(MediaType.APPLICATION_JSON);
 
     ResponseEntity<AuMetadataPageInfo> response =
-	BaseClient.getRestTemplate().exchange(uri, HttpMethod.GET,
+	RestUtil.exchange(BaseClient.getRestClient(), uri, HttpMethod.GET,
 	    new HttpEntity<String>(null, headers), AuMetadataPageInfo.class);
 
     int status = response.getStatusCode().value();

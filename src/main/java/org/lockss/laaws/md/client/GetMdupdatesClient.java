@@ -27,6 +27,8 @@
  */
 package org.lockss.laaws.md.client;
 
+import org.lockss.util.rest.RestUtil;
+
 import org.lockss.laaws.md.model.JobPageInfo;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpMethod;
@@ -61,7 +63,7 @@ public class GetMdupdatesClient extends BaseClient {
     URI uri = builder.build().encode().toUri();
     System.out.println("uri = " + uri);
 
-    ResponseEntity<JobPageInfo> response = getRestTemplate().exchange(uri,
+    ResponseEntity<JobPageInfo> response = RestUtil.exchange(getRestClient(), uri,
 	HttpMethod.GET, new HttpEntity<String>(null, getHttpHeaders()),
 	JobPageInfo.class);
 

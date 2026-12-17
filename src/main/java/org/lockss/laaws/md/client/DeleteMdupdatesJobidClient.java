@@ -27,6 +27,8 @@
  */
 package org.lockss.laaws.md.client;
 
+import org.lockss.util.rest.RestUtil;
+
 import org.lockss.metadata.extractor.job.Job;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpMethod;
@@ -62,7 +64,7 @@ public class DeleteMdupdatesJobidClient extends BaseClient {
 	.build().encode().toUri();
     System.out.println("uri = " + uri);
 
-    ResponseEntity<Job> response = getRestTemplate().exchange(uri,
+    ResponseEntity<Job> response = RestUtil.exchange(getRestClient(), uri,
 	HttpMethod.DELETE, new HttpEntity<String>(null, getHttpHeaders()),
 	Job.class);
 

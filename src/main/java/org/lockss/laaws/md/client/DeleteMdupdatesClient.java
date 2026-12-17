@@ -27,6 +27,8 @@
  */
 package org.lockss.laaws.md.client;
 
+import org.lockss.util.rest.RestUtil;
+
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.ResponseEntity;
@@ -40,7 +42,7 @@ public class DeleteMdupdatesClient extends BaseClient {
     String url = baseUri + "/mdupdates";
     System.out.println("url = " + url);
 
-    ResponseEntity<Integer> response = getRestTemplate().exchange(url,
+    ResponseEntity<Integer> response = RestUtil.exchange(getRestClient(), url,
 	HttpMethod.DELETE, new HttpEntity<String>(null, getHttpHeaders()),
 	Integer.class);
 
